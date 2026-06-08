@@ -1,13 +1,13 @@
 cbuild-run:
-  generated-by: csolution version 2.10.0
-  solution: blinky.csolution.yml
+  generated-by: csolution version 2.13.0+p3-g40b6564e
+  solution: ../blinky.csolution.yml
   target-type: Target_1
   target-set: <default>
   compiler: AC6
   device: STMicroelectronics::STM32F407VGTx
   device-pack: Keil::STM32F4xx_DFP@3.1.0
   output:
-    - file: out/blinky/Target_1/blinky.axf
+    - file: blinky/Target_1/blinky.axf
       info: generate by blinky+Target_1
       type: elf
       load: image+symbols
@@ -43,9 +43,10 @@ cbuild-run:
     name: ST-Link@pyOCD
     protocol: swd
     clock: 10000000
-    dbgconf: .cmsis/blinky+Target_1.dbgconf
+    dbgconf: ../.cmsis/blinky+Target_1.dbgconf
     gdbserver:
       - port: 3333
+    port: 3333
   debug-vars:
     vars: |
       __var DbgMCU_CR      = 0x00000007;   // DBGMCU_CR: DBG_SLEEP, DBG_STOP, DBG_STANDBY
