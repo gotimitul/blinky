@@ -1,6 +1,29 @@
+# Build outputs
+out/
 Objects/
+Listings/
 DoxyOutput/
 tmp/
-out/blinky/Target_1/.cache/
-Listings/blinky.map
-blinky.uvguix.gotim
+
+# CMSIS-Toolbox generated files (regenerate with csolution/cbuild)
+*.cbuild-idx.yml
+*.cbuild-pack.yml
+*.cbuild-set.yml
+*+*.cbuild.yml
+*.Target_*.cbuild-gen.yml
+Target_*.cbuild-gen-idx.yml
+
+# IDE and editor local state
+*.uvguix*
+.vscode/.cache/
+.cmsis/
+.cache/
+
+# OS and backup files
+.DS_Store
+**/.DS_Store
+*.bak
+*.swp
+*~
+
+# Documentation build output is covered by DoxyOutput/

@@ -63,7 +63,7 @@ project:
             - --summary_stderr
             - --info summarysizes
   linker:
-    - script: blinky_Target_1.sct
+    - script: config/linker/blinky_Target_1.sct
   groups:
     - group: Application
       files:

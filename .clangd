@@ -1,5 +1,5 @@
 CompileFlags:
-  CompilationDatabase: /Users/mac/Documents/Keil Studio/blinky/out/blinky/Target_1
+  CompilationDatabase: out/blinky/Target_1
   Add:
     - "-D_ILP32=1\r\n"
     - "-D_USE_STATIC_INLINE=1\r\n"

@@ -27,27 +27,26 @@ This project implements a modular, multi-threaded LED control and logging system
 ## 📁 Project Structure
 
 ```
-Application/
-├── Inc/
-│   ├── app.h            # Main application entry and configuration
-│   ├── boot_clock.h     # Boot time and timestamp utilities
-│   ├── fs_log.h         # File system logger
-│   ├── led_thread.h     # LED thread management
-│   ├── led.h            # LED control abstraction
-│   ├── log_router.h     # Logging router
-│   ├── logger.h         # Virtual base class for logging APIs
-│   └── usb_logger.h     # USB CDC logger
-├── Src/
-│   ├── app.cpp          # Main application logic and initialization
-│   ├── boot_clock.cpp   # Boot time and timestamp implementation
-│   ├── fs_log.cpp       # File system logging implementation
-│   ├── led_thread.cpp   # LED thread logic
-│   ├── led.cpp          # LED control implementation
-│   ├── log_router.cpp   # Logging router implementation
-│   └── usb_logger.cpp   # USB CDC logging implementation
+.
+├── Application/              # Application source (C++)
+│   ├── Inc/                  # Headers
+│   └── Src/                  # Implementation
+├── STM32CubeMX/              # CubeMX-generated platform code (HAL, USB, startup)
+├── RTE/                      # Keil CMSIS runtime configuration
+├── config/
+│   └── linker/               # Linker scatter file
+├── docs/
+│   └── doxygen/              # Doxygen configuration
+├── DebugConfig/              # Debugger settings
+├── .vscode/                  # VS Code launch/tasks
+├── .cursor/                  # Cursor agent configuration
+├── blinky.csolution.yml      # CMSIS-Toolbox solution (source of truth)
+├── blinky.cproject.yml       # CMSIS-Toolbox project
+├── blinky.uvprojx            # Keil µVision project
+└── out/                      # Build output (not committed)
 ```
-- `.vscode/` – VS Code configuration (launch, tasks)
-- `out/` – Build output directory
+
+Tracked source lives under `Application/`, `STM32CubeMX/`, and `RTE/`. CMSIS solution/project files stay at the repo root. Build artifacts, generated CMSIS files, and IDE-local state are gitignored.
 
 ---
 
@@ -115,7 +114,7 @@ You can interact with the firmware over the USB CDC (virtual COM port) using the
 ## 📝 Documentation
 
 - All source and header files are documented using Doxygen-style comments.
-- To generate HTML documentation, run `doxygen` in the project root (requires Doxygen installed).
+- To generate HTML documentation, run `doxygen docs/doxygen/Doxyfile` in the project root (requires Doxygen installed).
 
 ---
 
