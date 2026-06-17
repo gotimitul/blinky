@@ -18,6 +18,8 @@ This repository is an STM32F407VGTx firmware project: a multi-threaded LED blink
 - `LogRouter` — routes logs to `UsbLogger` and/or `FsLog`.
 - `BootClock` — timestamps and runtime clock setting via USB commands.
 - Build metadata lives in `blinky.csolution.yml`, `blinky.cproject.yml`, and `STM32CubeMX/`.
+- Linker script: `config/linker/blinky_Target_1.sct`.
+- Doxygen config: `docs/doxygen/Doxyfile`.
 
 ## Build and Test
 
@@ -28,9 +30,17 @@ csolution convert blinky.csolution.yml
 cbuild blinky.csolution.yml --context blinky+Target_1
 ```
 
+Generated CMSIS build files (`*.cbuild*.yml`, `out/`) are not committed; regenerate them locally after checkout.
+
 Flash and debug use pyOCD with ST-Link (see `.vscode/tasks.json` and `.vscode/launch.json`).
 
-Compile-time flags include `RUN_TIME`, `FS_LOG`, and `DEBUG`. Check `out/blinky/Target_1/compile_commands.json` for the active configuration.
+Compile-time flags include `RUN_TIME`, `FS_LOG`, and `DEBUG`. After building, check `out/blinky/Target_1/compile_commands.json` for the active configuration.
+
+Generate documentation from the repo root:
+
+```bash
+doxygen docs/doxygen/Doxyfile
+```
 
 ## Constraints
 
