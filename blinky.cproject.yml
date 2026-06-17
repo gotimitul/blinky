@@ -74,6 +74,7 @@ project:
         - file: Application/Src/boot_clock.cpp
         - file: Application/Src/fs_log.cpp
         - file: Application/Src/log_router.cpp
+        - file: Application/Src/supervisor_thread.cpp
   components:
     - component: ARM::CMSIS Driver:CAN:Custom
     - component: ARM::CMSIS-Compiler:CORE
